@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thrifted – Results</title>
+
+    <!-- Link to the dedicated results stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='results.css') }}">
+</head>
+<body>
+
+    <!-- Top navigation bar matching the mockup -->
+    <div class="top-nav">
+
+        <!-- Left side nav links -->
+        <div class="top-nav-left">
+            <a href="#">MEN</a>
+            <a href="#">WOMEN</a>
+            <a href="#">SHOE &amp; ACCESSORIES</a>
+        </div>
+
+        <!-- Center site title -->
+        <div class="top-nav-center">THRIFTED</div>
+
+        <!-- Right side nav links -->
+        <div class="top-nav-right">
+            <a href="#">SEARCH</a>
+            <a href="#">FAVOURITES(0)</a>
+            <a href="#">CART(0)</a>
+            <a href="#">ACCOUNT</a>
+        </div>
+    </div>
+
+    <!-- Main results wrapper -->
+    <div class="results-page">
+
+        <!-- Heading showing what the user searched for -->
+        <div class="results-heading">
+            <h2>
+                YOU SEARCHED FOR
+                {% if search_term %}
+                    “{{ search_term }}”
+                {% else %}
+                    “All Items”
+                {% endif %}
+            </h2>
+        </div>
+
+        <!-- Filters and search form -->
+        <form class="results-filters" method="get" action="{{ url_for('results_page') }}">
+
+            <!-- Text search box -->
+            <div class="filter-group">
+                <label for="q">SEARCH</label>
+                <input type="text" id="q" name="q"
+                       placeholder="Brand, item, etc."
+                       value="{{ search_term }}">
+            </div>
+
+            <!-- Item type dropdown -->
+            <div class="filter-group">
+                <label for="type">TYPE</label>
+                <select id="type" name="type">
+                    <option value="">All types</option>
+                    {% for t in item_types %}
+                        <option value="{{ t }}" {% if t == current_type %}selected{% endif %}>
+                            {{ t|replace("_"," ")|title }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Sort dropdown -->
+            <div class="filter-group">
+                <label for="sort">SORT BY</label>
+                <select id="sort" name="sort">
+                    <option value="score_desc" {% if sort_by == "score_desc" %}selected{% endif %}>Best deal</option>
+                    <option value="price_asc" {% if sort_by == "price_asc" %}selected{% endif %}>Price: Low → High</option>
+                    <option value="price_desc" {% if sort_by == "price_desc" %}selected{% endif %}>Price: High → Low</option>
+                </select>
+            </div>
+
+            <!-- Apply filters button -->
+            <button type="submit" class="filter-submit">Apply</button>
+        </form>
+
+        <!-- Results grid of items -->
+        <div class="item-grid">
+            {% for item in items %}
+                <!-- Each item links to its product page -->
+                <a href="{{ url_for('product_page', product_id=item.id) }}" class="item-card">
+
+                    <!-- Show main image and score badge if an image exists -->
+                    {% if item.image_main %}
+                        <div class="item-image-wrap">
+                            <img src="{{ item.image_main }}" alt="{{ item.title }}">
+                            <div class="score-badge" style="background-color: {{ item.score_colour }};">
+                                {{ item.score }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Item text information -->
+                    <div class="item-info">
+
+                        <!-- Title: brand + item name -->
+                        <div class="item-title">{{ item.title }}</div>
+
+                        <!-- Brand and size row -->
+                        <div class="item-meta">
+                            <span class="item-brand">{{ item.brand }}</span>
+                            {% if item.size %}
+                              <span class="item-dot">•</span>
+                              <span class="item-size">{{ item.size }}</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Condition and source row -->
+                        <div class="item-meta">
+                            <span class="item-condition">{{ item.condition }}</span>
+                            <span class="item-dot">•</span>
+                            <span class="item-source">{{ item.source }}</span>
+                        </div>
+
+                        <!-- Price display -->
+                        <div class="item-price">£{{ item.price }}</div>
+                    </div>
+
+                </a>
+            {% else %}
+                <!-- Message when no results match the filters -->
+                <p class="no-results">No items found matching your filters.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>

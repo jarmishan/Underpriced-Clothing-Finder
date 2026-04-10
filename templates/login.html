@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- form container -->
+<div class="form-wrapper">
+    <div class="login-box">
+
+        <!-- form title -->
+        <h2 class="form-title">Log In</h2>
+
+        <!-- login form -->
+        <form method="POST">
+
+            <!-- email -->
+            <input type="email" name="email" placeholder="Email address" required>
+
+            <!-- password -->
+            <input type="password" name="password" placeholder="Password" required>
+
+            <!-- submit button -->
+            <button type="submit" class="submit-btn">Log In</button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- page title from product -->
+  <title>{{ product.title }}</title>
+
+  <!-- page-specific stylesheet -->
+  <link rel="stylesheet" href="/static/item.css">
+</head>
+<body>
+
+  <!-- main site header with nav + logo -->
+  <header class="header">
+
+    <!-- left navigation links -->
+    <div class="nav-left">
+      <span>MEN</span>
+      <span>WOMEN</span>
+      <span>SHOES & ACCESSORIES</span>
+    </div>
+
+    <!-- centered site title / logo -->
+    <div class="site-title">THRIFTED</div>
+
+    <!-- right navigation links -->
+    <div class="nav-right">
+      <span>SEARCH</span>
+      <span>FAVOURITES(0)</span>
+      <span>CART(0)</span>
+      <span>ACCOUNT</span>
+    </div>
+  </header>
+
+  <!-- main content wrapper for product page -->
+  <div class="page-container">
+
+    <!-- left column: main product image + thumbnails -->
+    <div class="left-column">
+
+      <!-- primary product image -->
+      <img src="{{ product.image_main }}" class="main-image" alt="Product Image">
+
+      <!-- thumbnail image row -->
+      <div class="thumb-row">
+        {% for img in product.image_thumbs %}
+          <img src="{{ img }}" class="thumb" alt="thumbnail">
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- right column: product info, price, buttons -->
+    <div class="right-column">
+
+      <!-- breadcrumb-style category trail -->
+      <div class="breadcrumbs">
+        {% if product.categories %}
+          {{ product.categories | join(" / ") }}
+        {% endif %}
+      </div>
+
+      <!-- product title -->
+      <h1 class="item-title">{{ product.title }}</h1>
+
+      <!-- key product descriptors -->
+      <div class="description">
+        <p><strong>Size:</strong> {{ product.size }}</p>
+        <p><strong>Condition:</strong> {{ product.condition }}</p>
+        <p><strong>Brand:</strong> {{ product.brand }}</p>
+      </div>
+
+      <!-- price + score row -->
+      <div class="price-row">
+
+        <!-- price block -->
+        <div class="price-block">
+          <div class="price-main">£{{ product.price }}</div>
+        </div>
+
+        <!-- score badge, colour driven by product.score_colour -->
+        <div class="score-circle" style="background: {{ product.score_colour }};">
+          {{ product.score }}
+        </div>
+      </div>
+
+      <!-- main purchase actions -->
+      <button class="btn btn-primary">PURCHASE</button>
+      <button class="btn btn-secondary">ADD TO CART</button>
+
+      <!-- link back to original marketplace listing -->
+      <p class="external-link">
+        View original listing:
+        <a href="{{ product.url }}" target="_blank">Open on Vinted</a>
+      </p>
+
+    </div> <!-- end right-column -->
+
+  </div> <!-- end page-container -->
+
+</body>
+</html>

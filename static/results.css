@@ -1,0 +1,165 @@
+/* GENERAL PAGE SETTINGS */
+body {
+    margin: 0;  /* remove default browser margin */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;  /* clean system font stack */
+}
+
+/* TOP NAVIGATION */
+.top-nav {
+    display: flex;  /* place nav items in a row */
+    justify-content: space-between;  /* space items across full width */
+    align-items: center;  /* vertically center items */
+    padding: 14px 60px;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;  /* make nav text all caps */
+}
+
+.top-nav-left a,
+.top-nav-right a {
+    margin-right: 20px;  /* space between links */
+    text-decoration: none;  /* remove underline */
+    color: #000;  /* black text */
+}
+
+.top-nav-center {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: Arial, sans-serif;
+  text-align: center;  /* center site title */
+}
+
+/* MAIN PAGE WRAPPER */
+.results-page {
+    padding: 30px 60px 60px 60px;  /* space around main content */
+    max-width: 1400px;  /* limit content width */
+    margin: 0 auto;  /* center on page */
+}
+
+/* HEADING */
+.results-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* FILTERS BAR */
+.results-filters {
+    display: flex;
+    flex-wrap: wrap;  /* wrap filters on small widths */
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;  /* subtle divider */
+    padding-bottom: 16px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;  /* label above input/select */
+    gap: 4px;
+}
+
+.filter-group label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 6px 10px;
+    min-width: 180px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* FILTER SUBMIT BUTTON */
+.filter-submit {
+    padding: 8px 18px;
+    border-radius: 20px;  /* pill-shaped button */
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    background: #000;
+    color: #fff;
+}
+
+/* GRID OF ITEMS */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));  /* responsive columns */
+    gap: 26px;  /* space between cards */
+}
+
+/* EACH ITEM CARD */
+.item-card {
+    display: block;
+    text-decoration: none;  /* remove link underline */
+    color: inherit;  /* keep text colour from parent */
+}
+
+/* ITEM IMAGE + SCORE BADGE */
+.item-image-wrap {
+    position: relative;  /* position score badge over image */
+    border-radius: 4px;
+    overflow: hidden;  /* clip image corners */
+}
+
+.item-image-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: cover;  /* crop image to fill area */
+    aspect-ratio: 1 / 1;  /* square images */
+}
+
+.score-badge {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;  /* circular badge */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;  /* white text over coloured background */
+}
+
+/* ITEM INFORMATION TEXT */
+.item-info {
+    padding-top: 8px;
+    font-size: 14px;
+}
+
+.item-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.item-meta {
+    font-size: 12px;
+    color: #555;  /* muted meta text */
+}
+
+.item-dot {
+    margin: 0 4px;  /* space around separator dot */
+}
+
+.item-price {
+    margin-top: 6px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* EMPTY STATE */
+.no-results {
+    grid-column: 1 / -1;  /* span full grid width */
+    font-size: 14px;
+    color: #777;
+}

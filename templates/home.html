@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>THRIFTED | Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="header-nav">
+    <div class="nav-left">
+      <a href="#">MEN</a>
+      <a href="#">WOMEN</a>
+      <a href="#">SHOE &amp; ACCESSORIES</a>
+    </div>
+
+    <div class="nav-logo">THRIFTED</div>
+
+    <div class="nav-right">
+      <a href="{{ url_for('results_page') }}">SEARCH</a>
+      <a href="#">FAVOURITES(0)</a>
+      <a href="#">CART(0)</a>
+      <a href="{{ url_for('login') }}">ACCOUNT</a>
+    </div>
+  </header>
+
+  <main class="home-wrapper">
+
+    <!-- FOR YOU SECTION (TOP SCORES) -->
+    <section class="section">
+      <div class="section-title-row">
+        <h2>FOR YOU</h2>
+      </div>
+
+      <div class="card-row for-you-row">
+        {% for item in recommended %}
+          <article class="item-card">
+            <a href="{{ url_for('product_page', product_id=item.id) }}">
+              <div class="item-image-wrap">
+                <img src="{{ item.image_main }}" alt="{{ item.title }}">
+              </div>
+              <div class="item-info">
+                <p class="item-name">{{ item.title }}</p>
+                <p class="item-meta">
+                  {% if item.size %}Size {{ item.size }} • {% endif %}
+                  £{{ item.price }}
+                </p>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+        {% if not recommended %}
+          <p class="empty-text">No recommendations yet. Try scraping more items.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- ITEM SPOTLIGHT -->
+    <section class="section spotlight-section">
+      <div class="section-title-row">
+        <h2>ITEM SPOTLIGHT</h2>
+      </div>
+
+      {% if recommended %}
+        {% set spot = recommended[0] %}
+        <div class="spotlight-card">
+          <a href="{{ url_for('product_page', product_id=spot.id) }}">
+            <div class="spotlight-image-wrap">
+              <img src="{{ spot.image_main }}" alt="{{ spot.title }}">
+            </div>
+            <div class="spotlight-info">
+              <p class="spot-title">{{ spot.title }}</p>
+              <p class="spot-meta">
+                {% if spot.size %}Size {{ spot.size }} • {% endif %}
+                £{{ spot.price }}
+              </p>
+              <p class="spot-label">Top rated deal from your feed</p>
+            </div>
+          </a>
+        </div>
+      {% else %}
+        <p class="empty-text">No spotlight item available.</p>
+      {% endif %}
+    </section>
+
+    <!-- FOOTWEAR STRIP (TOP FOOTWEAR ITEMS) -->
+    <section class="section">
+      <div class="section-title-row">
+        <h2>FOOTWEAR</h2>
+      </div>
+      <div class="card-row">
+        {% for item in footwear_items %}
+          <article class="item-card">
+            <a href="{{ url_for('product_page', product_id=item.id) }}">
+              <div class="item-image-wrap">
+                <img src="{{ item.image_main }}" alt="{{ item.title }}">
+              </div>
+              <div class="item-info">
+                <p class="item-name">{{ item.title }}</p>
+                <p class="item-meta">
+                  {% if item.size %}Size {{ item.size }} • {% endif %}
+                  £{{ item.price }}
+                </p>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+        {% if not footwear_items %}
+          <p class="empty-text">No footwear found.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- JEANS STRIP -->
+    <section class="section">
+      <div class="section-title-row">
+        <h2>JEANS</h2>
+      </div>
+      <div class="card-row">
+        {% for item in jeans_items %}
+          <article class="item-card">
+            <a href="{{ url_for('product_page', product_id=item.id) }}">
+              <div class="item-image-wrap">
+                <img src="{{ item.image_main }}" alt="{{ item.title }}">
+              </div>
+              <div class="item-info">
+                <p class="item-name">{{ item.title }}</p>
+                <p class="item-meta">
+                  {% if item.size %}Size {{ item.size }} • {% endif %}
+                  £{{ item.price }}
+                </p>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+        {% if not jeans_items %}
+          <p class="empty-text">No jeans found.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- ACCESSORIES STRIP -->
+    <section class="section">
+      <div class="section-title-row">
+        <h2>ACCESSORIES</h2>
+      </div>
+      <div class="card-row">
+        {% for item in accessory_items %}
+          <article class="item-card">
+            <a href="{{ url_for('product_page', product_id=item.id) }}">
+              <div class="item-image-wrap">
+                <img src="{{ item.image_main }}" alt="{{ item.title }}">
+              </div>
+              <div class="item-info">
+                <p class="item-name">{{ item.title }}</p>
+                <p class="item-meta">
+                  {% if item.size %}Size {{ item.size }} • {% endif %}
+                  £{{ item.price }}
+                </p>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+        {% if not accessory_items %}
+          <p class="empty-text">No accessories found.</p>
+        {% endif %}
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

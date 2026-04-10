@@ -1,0 +1,227 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* TOP NAV BAR */
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: #000000;
+}
+
+.header-nav a:hover {
+  opacity: 0.6;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-logo {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+/* MAIN WRAPPER */
+
+.home-wrapper {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 40px 60px 80px 60px;
+}
+
+/* SECTIONS */
+
+.section {
+  margin-bottom: 48px;
+}
+
+.section-title-row {
+  padding-top: 10px;
+  margin-bottom: 18px;
+}
+
+.section-title-row h2 {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* CARD ROWS */
+
+.card-row {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.card-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.card-row::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+/* ITEM CARDS */
+
+.item-card {
+  min-width: 210px;
+  max-width: 210px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.item-card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.item-image-wrap {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+
+.item-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-info {
+  padding: 10px 12px 12px 12px;
+}
+
+.item-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.item-meta {
+  font-size: 11px;
+  color: #666666;
+}
+
+/* SPOTLIGHT */
+
+.spotlight-section {
+  margin-top: 40px;
+}
+
+.spotlight-card {
+  display: flex;
+  gap: 24px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  padding: 18px;
+}
+
+.spotlight-card a {
+  display: flex;
+  gap: 24px;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.spotlight-image-wrap {
+  flex: 0 0 260px;
+  height: 220px;
+  background: #f3f3f3;
+  overflow: hidden;
+}
+
+.spotlight-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotlight-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spot-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.spot-meta {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.spot-label {
+  font-size: 11px;
+  color: #777777;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* EMPTY STATE */
+
+.empty-text {
+  font-size: 12px;
+  color: #777777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .home-wrapper {
+    padding: 30px 16px 60px 16px;
+  }
+
+  .header-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .spotlight-card,
+  .spotlight-card a {
+    flex-direction: column;
+  }
+
+  .spotlight-image-wrap {
+    width: 100%;
+    height: 220px;
+  }
+}

@@ -1,0 +1,209 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+}
+
+
+/* header bar layout */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* duplicate header rule (kept as-is, but could be merged) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+}
+
+/* left and right nav groups */
+.nav-left,
+.nav-right {
+  display: flex;
+  margin-right: 20px;
+  text-decoration: none;
+  color: #000;
+  gap: 10px;
+}
+
+/* center site title / logo text */
+.site-title {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+
+/* container for image + info columns */
+.page-container {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 30px;
+  padding-bottom: 60px;
+}
+
+
+/* left column width */
+.left-column {
+  width: 365px;
+}
+
+/* main product image */
+.main-image {
+  width: 365px;
+  height: 500px;
+  object-fit: cover;
+  border: 1px solid #a3a3a3;
+}
+
+/* thumbnail row under main image */
+.thumb-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* individual thumbnail images */
+.thumb {
+  width: 70px;
+  height: 90px;
+  object-fit: cover;
+  border: 1px solid #a3a3a3;
+  cursor: pointer;
+}
+
+
+/* info card around product details */
+.right-column {
+  width: 325px;
+  height: 460px;
+  padding: 20px;
+  border: 1px solid #a3a3a3;
+}
+
+/* breadcrumb / category text */
+.breadcrumbs {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* product title text */
+.item-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* block containing size/condition/brand + underline */
+.description {
+  border-bottom: 1px solid #dcdcdc;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+/* individual descriptor lines */
+.description p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+
+/* layout row for price + score badge */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* main price styling */
+.price-main {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+/* score badge (rounded rectangle) */
+.score-circle {
+  color: #ffffff;          /* white score text */
+  font-size: 28px;
+  font-weight: bold;
+
+  padding: 18px 22px;      /* size of pill */
+  border-radius: 25px;     /* rounded-square corners */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: 90px;       /* pushes badge to the right */
+  min-width: 26px;
+  height: 55px;
+
+  line-height: 1;
+}
+
+
+/* shared button styling */
+.btn {
+  width: 310px;
+  padding: 14px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+/* primary action button */
+.btn-primary {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* subtle hover state for primary button */
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+/* secondary action button */
+.btn-secondary {
+  background: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+/* hover for secondary button */
+.btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+
+/* wrapper text for external link */
+.external-link {
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+/* link styling (underlined via border) */
+.external-link a {
+  color: #000;
+  text-decoration: none;
+  border-bottom: 1px solid #000;
+}
+
+/* hover dim for external link */
+.external-link a:hover {
+  opacity: 0.6;
+}
